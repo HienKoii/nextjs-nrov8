@@ -18,8 +18,8 @@ const navLinks = [
     href: "/tai-game",
   },
   {
-    label: "Donate",
-    href: "/donate",
+    label: "sự kiện",
+    href: "/su-kien",
   },
   {
     label: "giftcode",

@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-export default function Logo() {
+export default function Logo({ w = 70, h = "auto" }) {
   return (
     <Link href="/" className="flex-shrink-0">
-      <img src="https://ngocrongonline.com/images/logo__Tet_280x90.png" alt="Ngọc Rồng Online" className="nro-logo" />
+      <img src="/imgs/logo/lion.png" alt="Ngọc Rồng Online" className="nro-logo" style={{ width: w, height: h, objectFit: "contain" }} />
     </Link>
   );
 }

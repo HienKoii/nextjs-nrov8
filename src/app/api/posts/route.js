@@ -6,26 +6,38 @@ export async function GET(request) {
     const { searchParams } = new URL(request.url);
 
     const page = Math.max(Number(searchParams.get("page")) || 1, 1);
-
     const limit = 5;
-
     const skip = (page - 1) * limit;
+
+    const rawTheloai = searchParams.get("theloai");
+
+    const where = {};
+
+    if (rawTheloai !== null) {
+      const theloai = Number(rawTheloai);
+
+      if (!Number.isInteger(theloai) || theloai < 0) {
+        return NextResponse.json(
+          {
+            success: false,
+            message: "Thể loại không hợp lệ",
+          },
+          { status: 400 },
+        );
+      }
+
+      where.theloai = theloai;
+    }
 
     const [posts, totalPosts] = await Promise.all([
       prisma.posts.findMany({
+        where,
         skip,
         take: limit,
-        orderBy: [
-          {
-            ghimbai: "desc",
-          },
-          {
-            created_at: "desc",
-          },
-        ],
+        orderBy: [{ ghimbai: "desc" }, { created_at: "desc" }],
       }),
 
-      prisma.posts.count(),
+      prisma.posts.count({ where }),
     ]);
 
     const totalPages = Math.ceil(totalPosts / limit);
@@ -50,9 +62,7 @@ export async function GET(request) {
         success: false,
         message: "Không thể lấy danh sách bài viết",
       },
-      {
-        status: 500,
-      },
+      { status: 500 },
     );
   }
 }

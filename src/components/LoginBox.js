@@ -62,12 +62,6 @@ export default function LoginBox() {
             Thông tin cá nhân
           </Link>
 
-          {/* CHANGE PASSWORD */}
-          <Link href="/doi-mat-khau" className="btn btn-secondary w-100 mb-2">
-            <i className="bi bi-key me-2"></i>
-            Đổi mật khẩu
-          </Link>
-
           {/* LOGOUT */}
           <button
             type="button"

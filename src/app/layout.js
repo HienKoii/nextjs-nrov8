@@ -36,9 +36,7 @@ export default function RootLayout({ children }) {
                         </div>
 
                         {/* SIDEBAR */}
-                        <div className="col-12 col-lg-4 col-xl-auto sidebar-column">
-                          <Sidebar />
-                        </div>
+                        <Sidebar />
                       </div>
                     </div>
                   </div>

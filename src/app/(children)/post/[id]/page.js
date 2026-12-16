@@ -53,12 +53,12 @@ export default async function PostDetailPage({ params }) {
         <h2 className="fs-4 fw-bold mb-4">{post.tieude}</h2>
 
         {/* CONTENT */}
+        {/* CONTENT */}
         <div className="post-detail-content">
           {paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
-
         {/* IMAGE */}
         {post.image && (
           <div className="post-image mt-4">

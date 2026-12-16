@@ -2,8 +2,13 @@
 
 import { useEffect, useState } from "react";
 import PostCard from "./PostCard";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { POST_CATEGORIES } from "@/lib/post-categories";
 
-export default function Posts() {
+export default function Posts({ theloai = null }) {
+  const pathname = usePathname();
+
   const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
   const [pagination, setPagination] = useState(null);
@@ -13,8 +18,15 @@ export default function Posts() {
     try {
       setLoading(true);
 
-      const response = await fetch(`/api/posts?page=${pageNumber}`);
+      const params = new URLSearchParams({
+        page: String(pageNumber),
+      });
 
+      if (theloai !== null) {
+        params.set("theloai", String(theloai));
+      }
+
+      const response = await fetch(`/api/posts?${params.toString()}`);
       const result = await response.json();
 
       if (result.success) {
@@ -30,22 +42,43 @@ export default function Posts() {
 
   useEffect(() => {
     getPosts(page);
-  }, [page]);
+  }, [page, theloai]);
 
   const handlePrevious = () => {
-    if (page > 1) {
-      setPage(page - 1);
-    }
+    if (page > 1) setPage(page - 1);
   };
 
   const handleNext = () => {
-    if (pagination?.hasNextPage) {
-      setPage(page + 1);
-    }
+    if (pagination?.hasNextPage) setPage(page + 1);
   };
+
+  const postNavigation = [
+    {
+      name: "Tất cả bài đăng",
+      href: "/",
+    },
+    ...POST_CATEGORIES.map((category) => ({
+      name: category.name,
+      href: `/post/category/${category.slug}`,
+    })),
+  ];
 
   return (
     <div className="posts-list">
+      {/* POST NAVIGATION */}
+      <nav className="posts-navigation d-flex align-items-center gap-3 flex-wrap px-1 mb-3">
+        {postNavigation.map((item) => {
+          const active = pathname === item.href;
+
+          return (
+            <Link key={item.href} href={item.href} className={`posts-nav-link  ${active ? "active" : ""}`} aria-current={active ? "page" : undefined}>
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {/* POST LIST */}
       {loading ? (
         <div className="text-center py-4">Đang tải bài viết...</div>
       ) : posts.length === 0 ? (
